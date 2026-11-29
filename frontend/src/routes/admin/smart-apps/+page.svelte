@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { api } from '$lib/api';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
+	import { api } from '#lib/api.ts';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
 	import { z } from 'zod';
 
 	interface FhirClient {

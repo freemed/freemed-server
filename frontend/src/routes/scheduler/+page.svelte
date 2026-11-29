@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { api } from '$lib/api';
-	import { toast } from '$lib/stores/toast.svelte';
-	import Calendar from '$lib/components/Calendar.svelte';
+	import { api } from '#lib/api.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
+	import Calendar from '#lib/components/Calendar.svelte';
 	import type { Calendar as FullCalendar } from '@fullcalendar/core';
 
 	// --- Types ---

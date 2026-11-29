@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
 
 	interface FinancialDemographic {
 		id: number;
@@ -24,7 +24,7 @@
 		active: string;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 
 	let records = $state<FinancialDemographic[]>([]);
 	let loading = $state(true);

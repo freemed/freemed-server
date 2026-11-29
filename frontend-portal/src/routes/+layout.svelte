@@ -1,13 +1,13 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { portalAuth, checkAuth, logout } from '$lib/stores/portal-auth.svelte';
+	import { portalAuth, checkAuth, logout } from '#lib/stores/portal-auth.svelte.ts';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();
 	let authChecked = $state(false);
-	let currentPath = $derived($page.url.pathname);
+	let currentPath = $derived(page.url.pathname);
 
 	const navItems = [
 		{ href: '/dashboard', label: 'Dashboard', icon: '📊' },
@@ -27,7 +27,7 @@
 	});
 
 	function isActive(path: string): boolean {
-		return $page.url.pathname.startsWith(path);
+		return page.url.pathname.startsWith(path);
 	}
 
 	async function handleLogout() {

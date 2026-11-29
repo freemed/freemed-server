@@ -20,7 +20,7 @@
 		loading = true;
 		error = '';
 		try {
-			const { api } = await import('$lib/api');
+			const { api } = await import('#lib/api.ts');
 			const data = await api.get<VitalsPoint[]>(`/patient/${patientId}/vitals`);
 			vitals = data || [];
 		} catch (e: any) {

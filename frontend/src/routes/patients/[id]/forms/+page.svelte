@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
 
 	interface Control {
 		variable: string;
@@ -43,7 +43,7 @@
 		is_default: boolean;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 
 	// List state
 	let forms = $state<FormResult[]>([]);

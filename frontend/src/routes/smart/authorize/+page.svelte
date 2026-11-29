@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { auth } from '$lib/stores/auth.svelte';
-	import { api } from '$lib/api';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
+	import { page, type ReadonlyURL } from '$app/state';
+	import { auth } from '#lib/stores/auth.svelte.ts';
+	import { api } from '#lib/api.ts';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
 
 	/**
 	 * Browser consent screen for the SMART on FHIR authorization endpoint.
@@ -83,7 +83,8 @@
 		'patient'
 	] as const;
 
-	function readRequest(url: URL): AuthorizeRequest {
+	// `page.url` is a `ReadonlyURL` — only `searchParams.get` is used here.
+	function readRequest(url: ReadonlyURL): AuthorizeRequest {
 		const q = url.searchParams;
 		return {
 			response_type: q.get('response_type') ?? '',
@@ -96,7 +97,7 @@
 		};
 	}
 
-	let request = $derived(readRequest($page.url));
+	let request = $derived(readRequest(page.url));
 
 	// Anything that makes the request un-authorizable on its face. The server
 	// enforces all of this as well; showing it here means the user is never

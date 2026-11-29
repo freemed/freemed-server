@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { api } from '$lib/api';
+	import { api } from '#lib/api.ts';
 
 	interface ClaimLogEntry {
 		id: number;

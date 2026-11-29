@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { checkAuth } from '$lib/stores/portal-auth.svelte';
+	import { checkAuth } from '#lib/stores/portal-auth.svelte.ts';
 
 	onMount(async () => {
 		const ok = await checkAuth();

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
 
 	interface PatientInfo {
 		id: number;

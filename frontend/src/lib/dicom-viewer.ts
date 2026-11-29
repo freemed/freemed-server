@@ -8,7 +8,7 @@
  * the build, so a top-level import would break the build. They are therefore
  * pulled in on demand, from `onMount` only, and cached in a single promise.
  *
- * Type declarations for both packages live in `$lib/types/cornerstone.d.ts`.
+ * Type declarations for both packages live in `#lib/types/cornerstone.d.ts`.
  */
 import type { CornerstoneCore } from 'cornerstone-core';
 import type { WadoImageLoader } from 'cornerstone-wado-image-loader';

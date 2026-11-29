@@ -1,9 +1,9 @@
 <script lang="ts">
-import { page } from '$app/stores';
+import { page } from '$app/state';
 import { goto } from '$app/navigation';
-import { api } from '$lib/api';
-import DiagnosisList from '$lib/components/DiagnosisList.svelte';
-	import GrowthChart from '$lib/components/GrowthChart.svelte';
+import { api } from '#lib/api.ts';
+import DiagnosisList from '#lib/components/DiagnosisList.svelte';
+	import GrowthChart from '#lib/components/GrowthChart.svelte';
 
 	interface PatientInfo {
 		patient_name: string;
@@ -29,7 +29,7 @@ import DiagnosisList from '$lib/components/DiagnosisList.svelte';
 		created_at: string;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 	let patient = $state<PatientInfo | null>(null);
 	let attachments = $state<Attachment[]>([]);
 	let loading = $state(true);

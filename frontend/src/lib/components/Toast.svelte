@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toast } from '$lib/stores/toast.svelte';
+	import { toast } from '#lib/stores/toast.svelte.ts';
 
 	const typeStyles: Record<string, string> = {
 		info: 'bg-blue-50 border-blue-200 text-blue-800',

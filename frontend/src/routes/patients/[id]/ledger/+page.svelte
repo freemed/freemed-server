@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
 
 	interface LedgerEntry {
 		entry_type: string;
@@ -20,7 +20,7 @@
 		limit: number;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 
 	let entries = $state<LedgerEntry[]>([]);
 	let total = $state(0);

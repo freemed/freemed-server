@@ -7,7 +7,7 @@
 	 * served behind the staff JWT cookie). The patient context is mandatory: the
 	 * server refuses to serve an instance that does not belong to `patientId`,
 	 * so the viewer must be given the patient it is being displayed for.
-	 * The bytes are fetched once through the shared `$lib/api` helper and handed
+	 * The bytes are fetched once through the shared `#lib/api` helper and handed
 	 * to cornerstone's WADO loader in memory, so the instance is transferred
 	 * exactly once.
 	 *
@@ -23,10 +23,10 @@
 		CornerstoneViewport
 	} from 'cornerstone-core';
 	import type { WadoImageLoader } from 'cornerstone-wado-image-loader';
-	import { initCornerstone } from '$lib/dicom-viewer';
-	import { api } from '$lib/api';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
+	import { initCornerstone } from '#lib/dicom-viewer.ts';
+	import { api } from '#lib/api.ts';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
 
 	interface Props {
 		/** Owning patient. The WADO-RS route is patient-scoped, so this is required. */

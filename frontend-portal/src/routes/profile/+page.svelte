@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { portalAuth } from '$lib/stores/portal-auth.svelte';
-	import { api } from '$lib/api';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
+	import { portalAuth } from '#lib/stores/portal-auth.svelte.ts';
+	import { api } from '#lib/api.ts';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
 
 	interface PatientProfile {
 		patient_id: string;

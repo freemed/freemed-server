@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { logout } from './stores/auth.svelte';
 
 const API_BASE = '/api';

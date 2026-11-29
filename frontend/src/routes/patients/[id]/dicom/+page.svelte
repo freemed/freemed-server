@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
-	import DicomViewer from '$lib/components/DicomViewer.svelte';
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
+	import DicomViewer from '#lib/components/DicomViewer.svelte';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
 
 	interface DicomItem {
 		id: number;
@@ -22,7 +22,7 @@
 		storage_status: string;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 
 	let items = $state<DicomItem[]>([]);
 	let loading = $state(true);

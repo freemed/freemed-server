@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
 
 	interface Certification {
 		id: number;
@@ -16,7 +16,7 @@
 		active: string;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 	let items = $state<Certification[]>([]);
 	let loading = $state(true);
 	let error = $state('');

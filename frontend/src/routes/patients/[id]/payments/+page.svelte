@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
 
 	interface Payment {
 		id: number;
@@ -19,7 +19,7 @@
 	let patientId = $state('');
 
 	$effect(() => {
-		const id = $page.params.id;
+		const id = page.params.id;
 		if (id) {
 			patientId = id;
 			loadPayments(id);

@@ -5,26 +5,26 @@
 	// and the whole UI rendered in the browser default font. vite.config.ts already
 	// had the @tailwindcss/vite plugin configured; only this import was missing.
 	import '../app.css';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { auth, checkAuth } from '$lib/stores/auth.svelte';
-	import Navbar from '$lib/components/Navbar.svelte';
-	import Toast from '$lib/components/Toast.svelte';
+	import { auth, checkAuth } from '#lib/stores/auth.svelte.ts';
+	import Navbar from '#lib/components/Navbar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
 	import { onMount } from 'svelte';
 
 	let { children } = $props();
 	let authChecked = $state(false);
 	let setupNeeded = $state<boolean | null>(null);
 
-	// pathname() avoids the typed-union narrowness of $page.url.pathname
+	// pathname() avoids the typed-union narrowness of page.url.pathname
 	function pathname(): string {
-		return $page.url.pathname;
+		return page.url.pathname;
 	}
 
 	// The full requested URL (path + query), so a redirect that carries a query
 	// string survives a trip through the login page.
 	function fullPath(): string {
-		return pathname() + $page.url.search;
+		return pathname() + page.url.search;
 	}
 
 	onMount(async () => {

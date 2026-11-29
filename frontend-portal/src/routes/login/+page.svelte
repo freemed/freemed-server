@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { login } from '$lib/stores/portal-auth.svelte';
+	import { login } from '#lib/stores/portal-auth.svelte.ts';
 
 	let patientId = $state('');
 	let dateOfBirth = $state('');

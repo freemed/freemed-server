@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 // ---- Reactive auth state ----
 let _authenticated = $state(false);

@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { login, fetchCSRFToken } from '$lib/stores/auth.svelte';
+  import { page } from '$app/state';
+  import { login, fetchCSRFToken } from '#lib/stores/auth.svelte.ts';
   import { onMount } from 'svelte';
   import { superForm } from 'sveltekit-superforms/client';
-  import { zodClient } from 'sveltekit-superforms/adapters';
+  import { zod4Client } from 'sveltekit-superforms/adapters';
   import { z } from 'zod';
 
   const loginSchema = z.object({
@@ -20,7 +20,7 @@
   // Only an absolute same-origin path is honoured, so a crafted
   // `?redirect=//evil.example` can never bounce the new session off-site.
   function destination(): string {
-    const raw = $page.url.searchParams.get('redirect') ?? '';
+    const raw = page.url.searchParams.get('redirect') ?? '';
     if (!raw.startsWith('/') || raw.startsWith('//')) return '/';
     return raw;
   }
@@ -28,8 +28,7 @@
   const { form, errors, enhance, submitting } = superForm(
     { username: '', password: '' },
     {
-      // @ts-expect-error - zod v3.25.76 format() return type mismatch with superforms adapter types
-      validators: zodClient(loginSchema),
+      validators: zod4Client(loginSchema),
       onSubmit: async ({ formData, cancel }) => {
         serverError = '';
         cancel();

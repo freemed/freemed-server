@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import { api } from '$lib/api';
+	import { page } from '$app/state';
+	import { api } from '#lib/api.ts';
 
 	interface Signature {
 		id: number;
@@ -20,7 +20,7 @@
 		user: number;
 	}
 
-	let patientId = $derived($page.params.id || '');
+	let patientId = $derived(page.params.id || '');
 	let items = $state<Signature[]>([]);
 	let loading = $state(true);
 	let error = $state('');

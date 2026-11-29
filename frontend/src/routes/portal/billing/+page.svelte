@@ -1,7 +1,7 @@
 <script lang="ts">
-	import LoadingSpinner from '$lib/components/LoadingSpinner.svelte';
-	import ErrorBanner from '$lib/components/ErrorBanner.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
+	import LoadingSpinner from '#lib/components/LoadingSpinner.svelte';
+	import ErrorBanner from '#lib/components/ErrorBanner.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
 
 	interface OutstandingCharge {
 		id: number;

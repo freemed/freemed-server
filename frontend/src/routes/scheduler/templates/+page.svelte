@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { api } from '$lib/api';
-	import { toast } from '$lib/stores/toast.svelte';
+	import { api } from '#lib/api.ts';
+	import { toast } from '#lib/stores/toast.svelte.ts';
 
 	// --- Types ---
 

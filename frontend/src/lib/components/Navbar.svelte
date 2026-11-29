@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { logout } from '$lib/stores/auth.svelte';
-	import { api } from '$lib/api';
+	import { logout } from '#lib/stores/auth.svelte.ts';
+	import { api } from '#lib/api.ts';
 
 	interface SearchResult {
 		id: number;
@@ -28,7 +28,7 @@
 	let debounceTimer: ReturnType<typeof setTimeout>;
 
 	function isActive(path: string): boolean {
-		return $page.url.pathname.startsWith(path);
+		return page.url.pathname.startsWith(path);
 	}
 
 	function navigate(path: string) {
